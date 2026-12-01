@@ -7,7 +7,6 @@ Modulo, vous acceptez ces conditions. Si vous ne les acceptez pas, n'installez p
 1. ÉDITEUR
    Le logiciel Modulo (le « Logiciel ») est édité par :
    ZELBRU
-   [À COMPLÉTER : adresse postale, et pour une entreprise : forme juridique et numéro SIREN/SIRET]
 
 2. OBJET
    Modulo est un logiciel de bureau qui permet de compresser des photos, des vidéos, des PDF et des fichiers
