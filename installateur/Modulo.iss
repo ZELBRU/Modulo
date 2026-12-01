@@ -14,7 +14,9 @@ AppPublisher=ZELBRU
 DefaultDirName={autopf}\Modulo
 DefaultGroupName=Modulo
 DisableProgramGroupPage=yes
-DisableDirPage=auto
+; Page « Dossier d'installation » toujours proposée (l'utilisateur choisit où installer Modulo).
+DisableDirPage=no
+AllowNoIcons=yes
 LicenseFile=licence_fr.txt
 SetupIconFile=..\modulo.ico
 UninstallDisplayIcon={app}\Modulo.exe
@@ -37,8 +39,8 @@ VersionInfoDescription=Installation de Modulo
 Name: "french"; MessagesFile: "compiler:Languages\French.isl"
 
 [Tasks]
-Name: "desktopicon"; Description: "Créer un raccourci sur le &Bureau"; GroupDescription: "Raccourcis :"
-Name: "startmenuicon"; Description: "Créer un raccourci dans le menu &Démarrer"; GroupDescription: "Raccourcis :"
+Name: "desktopicon"; Description: "Créer un raccourci vers Modulo.exe sur le &Bureau (seul le raccourci est placé sur le Bureau)"; GroupDescription: "Raccourcis :"
+Name: "startmenuicon"; Description: "Créer un raccourci vers Modulo.exe dans le menu &Démarrer"; GroupDescription: "Raccourcis :"
 
 [Files]
 Source: "..\dist\Modulo\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
