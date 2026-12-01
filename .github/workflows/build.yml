@@ -62,7 +62,7 @@ jobs:
 
   mac:
     if: ${{ github.event.inputs.cible != 'windows' }}
-    runs-on: macos-14          # Apple Silicon (M1)
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
