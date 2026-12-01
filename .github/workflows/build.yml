@@ -5,6 +5,12 @@ name: Construire Modulo
 # dans « Releases », prêts à être téléchargés.
 on:
   workflow_dispatch:
+    inputs:
+      cible:
+        description: "Que construire ?"
+        type: choice
+        default: tout
+        options: [tout, windows, mac]
   push:
     tags: ["v*"]
 
@@ -13,6 +19,7 @@ permissions:
 
 jobs:
   windows:
+    if: ${{ github.event.inputs.cible != 'mac' }}
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,7 +27,13 @@ jobs:
         with:
           python-version: "3.12"
       - name: Dépendances
-        run: pip install -r requirements.txt
+        shell: pwsh
+        run: |
+          pip install -r requirements.txt
+          # Bootloader PyInstaller compilé ici plutôt que téléchargé : moins de faux positifs antivirus.
+          # Si la compilation échoue, on garde la version précompilée.
+          try { pip install --force-reinstall --no-binary pyinstaller pyinstaller } catch { Write-Host "Bootloader précompilé conservé" }
+          if ($LASTEXITCODE -ne 0) { pip install --force-reinstall pyinstaller; $global:LASTEXITCODE = 0 }
       - name: ffmpeg (embarqué dans l'application)
         shell: pwsh
         run: |
@@ -30,17 +43,29 @@ jobs:
           Copy-Item (Get-ChildItem ff -Recurse -Filter ffmpeg.exe | Select-Object -First 1).FullName bin/ffmpeg.exe
       - name: Construire
         run: python construire.py
+      - name: Installateur (Inno Setup)
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress; $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" }
+          & $iscc installateur\Modulo.iss
+          if ($LASTEXITCODE -ne 0) { exit 1 }
       - uses: actions/upload-artifact@v4
         with:
           name: Modulo-Windows
-          path: dist/Modulo-Windows.zip
+          path: |
+            dist/Modulo-Setup.exe
+            dist/Modulo-Windows.zip
       - name: Publier dans Releases
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/Modulo-Windows.zip
+          files: |
+            dist/Modulo-Setup.exe
+            dist/Modulo-Windows.zip
 
   mac:
+    if: ${{ github.event.inputs.cible != 'windows' }}
     runs-on: macos-latest        # Apple Silicon (M1 et suivants)
     steps:
       - uses: actions/checkout@v4

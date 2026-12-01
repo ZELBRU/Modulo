@@ -1,0 +1,27 @@
+ALERTES ANTIVIRUS / SMARTSCREEN
+================================
+
+Pourquoi Modulo est signalé alors qu'il est sain : Modulo est un programme jeune, non signé, et fabriqué avec PyInstaller
+(Python embarqué dans un .exe). Les antivirus se méfient des programmes nouveaux et peu répandus : c'est un faux positif
+fréquent, qui n'indique pas un danger. Il ne se corrige pas « par du code » : on ne peut pas, et on ne doit pas, masquer
+un programme à un antivirus. Ce qui aide réellement :
+
+Déjà fait dans ce projet
+- Dossier d'application (et non un .exe unique auto-extractible, plus suspect), sans compression UPX.
+- Informations de version complètes dans le .exe (nom du produit, version, description).
+- Bootloader PyInstaller compilé lors de la construction (quand la compilation réussit).
+- Installateur classique (Inno Setup) avec licence, désinstallation propre, installation sans droits administrateur.
+
+À faire pour supprimer vraiment les alertes
+1) Signer le programme avec un certificat de signature de code (Windows) : c'est la mesure décisive. Options : certificat
+   commercial (environ 200 à 400 EUR/an), « Artifact Signing » de Microsoft (environ 10 USD/mois, vérification d'identité),
+   ou SignPath Foundation (gratuit pour les projets open source publics). Avec la signature, SmartScreen apprend à faire
+   confiance après quelques centaines de téléchargements.
+2) Signaler le faux positif aux éditeurs :
+   - Microsoft Defender : https://www.microsoft.com/wdsi/filesubmission (choisir « Je pense que ce fichier n'est pas dangereux »).
+   - Chaque antivirus a un formulaire équivalent (Avast, Kaspersky, ESET, etc.).
+3) Vérifier le fichier sur https://www.virustotal.com : quelques détections isolées d'antivirus peu connus sont courantes
+   pour ce type de programme.
+
+Pour l'utilisateur : SmartScreen > « Informations complémentaires » > « Exécuter quand même ». Si votre antivirus met le
+fichier en quarantaine, restaurez-le et ajoutez le dossier d'installation en exception.

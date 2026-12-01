@@ -1,0 +1,73 @@
+﻿CONTRAT DE LICENCE UTILISATEUR FINAL ET MENTIONS LÉGALES — MODULO
+=================================================================
+
+Veuillez lire attentivement ce document. En cochant « J'accepte » puis en installant ou en utilisant
+Modulo, vous acceptez ces conditions. Si vous ne les acceptez pas, n'installez pas le logiciel.
+
+1. ÉDITEUR
+   Le logiciel Modulo (le « Logiciel ») est édité par :
+   [À COMPLÉTER : nom ou raison sociale de l'éditeur]
+   [À COMPLÉTER : adresse postale, et pour une entreprise : forme juridique et numéro SIREN/SIRET]
+   Contact : [À COMPLÉTER : adresse e-mail de contact]
+   Responsable de la publication : [À COMPLÉTER : nom du responsable]
+
+2. OBJET
+   Modulo est un logiciel de bureau qui permet de compresser des photos, des vidéos, des PDF et des fichiers
+   audio (Compresseur) et de convertir des fichiers d'un format à un autre (Convertisseur). Tous les
+   traitements sont effectués localement, sur votre ordinateur.
+
+3. LICENCE D'UTILISATION
+   L'éditeur vous concède une licence personnelle, non exclusive, non transférable et gratuite d'utiliser le
+   Logiciel sur vos ordinateurs, pour un usage privé ou professionnel. Vous n'avez pas le droit de : (a)
+   vendre, louer ou sous-licencier le Logiciel ; (b) le présenter comme votre propre création ; (c) le
+   décompiler ou en extraire le code, sauf dans les limites où la loi l'autorise malgré cette interdiction ;
+   (d) retirer les mentions de propriété ou de licence qu'il contient.
+
+4. PROPRIÉTÉ INTELLECTUELLE
+   Le Logiciel, son nom, son logo et son interface sont protégés par le droit d'auteur. Tous les droits non
+   expressément concédés par la présente licence sont réservés. Les fichiers que vous traitez avec le
+   Logiciel restent votre propriété ; l'éditeur n'acquiert aucun droit sur eux.
+
+5. COMPOSANTS TIERS
+   Le Logiciel embarque des composants libres, régis par leurs propres licences, détaillées dans le fichier
+   LICENCES.txt installé avec le Logiciel : notamment ffmpeg (GNU GPL), Pillow, pypdf, pypdfium2/PDFium,
+   tkinterdnd2, Python et Tcl/Tk. Ces licences s'appliquent à ces composants et prévalent pour eux. Le code
+   source de ffmpeg est disponible sur https://ffmpeg.org.
+
+6. DONNÉES PERSONNELLES (RGPD)
+   Le Logiciel ne collecte, ne transmet et ne partage aucune donnée personnelle. Il ne se connecte pas à
+   Internet pour fonctionner et n'envoie aucun fichier à l'éditeur ni à un tiers. Seule une préférence
+   d'affichage (thème Néon ou Clair) est enregistrée sur votre ordinateur, dans votre dossier utilisateur.
+   L'éditeur n'est donc destinataire d'aucune donnée vous concernant. Conformément au règlement (UE)
+   2016/679 et à la loi « Informatique et Libertés », vous disposez néanmoins des droits d'accès, de
+   rectification et d'effacement pour toute donnée qui viendrait à être traitée : contactez l'éditeur à
+   l'adresse indiquée à l'article 1.
+
+7. GARANTIES ET RESPONSABILITÉ
+   Le Logiciel est fourni « en l'état », sans garantie d'aucune sorte quant à son aptitude à un usage
+   particulier ou à l'absence totale d'erreurs. Le Logiciel est conçu pour ne jamais écraser vos fichiers
+   d'origine ; il est néanmoins recommandé de conserver une copie de vos documents importants. La
+   compression avec perte réduit la qualité des fichiers : vérifiez le résultat avant de supprimer
+   l'original. Dans les limites autorisées par la loi, l'éditeur ne peut être tenu responsable des dommages
+   indirects (perte de données, perte d'exploitation, etc.) liés à l'utilisation du Logiciel. Rien dans ce
+   contrat n'exclut ni ne limite la responsabilité de l'éditeur en cas de dol ou de faute lourde, ni les
+   droits impératifs dont vous bénéficiez en tant que consommateur.
+
+8. MISES À JOUR
+   L'éditeur peut publier des mises à jour ; elles sont soumises aux présentes conditions, sauf mention
+   contraire.
+
+9. DURÉE ET RÉSILIATION
+   La licence dure aussi longtemps que vous respectez ce contrat. Vous pouvez y mettre fin à tout moment en
+   désinstallant le Logiciel (Paramètres Windows > Applications). En cas de manquement grave, la licence
+   prend fin de plein droit, sans préjudice des autres recours de l'éditeur.
+
+10. DROIT APPLICABLE ET LITIGES
+    Ce contrat est soumis au droit français. En cas de litige, et après tentative de résolution amiable,
+    les tribunaux français sont compétents, sous réserve des règles protégeant le consommateur. Si vous
+    êtes un consommateur, vous pouvez recourir gratuitement à un médiateur de la consommation.
+
+11. ACCEPTATION
+    L'installation ou l'utilisation du Logiciel vaut acceptation pleine et entière des présentes conditions.
+
+Version du document : décembre 2026.

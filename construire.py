@@ -21,7 +21,8 @@ ICI = Path(__file__).resolve().parent
 NOM = "Modulo"
 SOURCES_DYNAMIQUES = ["app.pyw", "convertisseur.pyw", "vues.py"]      # chargés par modulo.pyw au lancement
 MODULES_LOCAUX = ["moteur", "conversion", "theme", "rendu"]
-DONNEES = SOURCES_DYNAMIQUES + ["logo.png", "modulo.ico", "convertisseur.ico", "LISEZMOI.txt", "LICENCES.txt"]
+DONNEES = SOURCES_DYNAMIQUES + ["logo.png", "modulo.ico", "convertisseur.ico", "LISEZMOI.txt", "LICENCES.txt",
+                                 "LICENCE_FR.txt"]
 
 
 def importations(fichiers):
@@ -37,6 +38,29 @@ def importations(fichiers):
                 noms.update(f"{n.module}.{a.name}" for a in n.names)
     locaux = set(MODULES_LOCAUX) | {Path(f).stem for f in DONNEES}
     return sorted(x for x in noms if x.split(".")[0] not in locaux)
+
+
+def fichier_version(version):
+    """Métadonnées de l'exécutable Windows (nom du produit, version) : un .exe documenté est moins suspect."""
+    n = (tuple(int(x) for x in version.split(".") if x.isdigit()) + (0, 0, 0, 0))[:4]
+    texte = f"""VSVersionInfo(
+  ffi=FixedFileInfo(filevers={n}, prodvers={n}, mask=0x3f, flags=0x0, OS=0x40004, fileType=0x1, subtype=0x0, date=(0, 0)),
+  kids=[
+    StringFileInfo([StringTable('040C04B0', [
+      StringStruct('CompanyName', 'Modulo'),
+      StringStruct('FileDescription', 'Modulo - compression et conversion de fichiers, 100 % local'),
+      StringStruct('FileVersion', '{version}'),
+      StringStruct('InternalName', 'Modulo'),
+      StringStruct('OriginalFilename', 'Modulo.exe'),
+      StringStruct('ProductName', 'Modulo'),
+      StringStruct('ProductVersion', '{version}')])]),
+    VarFileInfo([VarStruct('Translation', [1036, 1200])])
+  ])
+"""
+    chemin = ICI / "build" / "version.txt"
+    chemin.parent.mkdir(parents=True, exist_ok=True)
+    chemin.write_text(texte, encoding="utf-8")
+    return chemin
 
 
 def main():
@@ -66,8 +90,10 @@ def main():
     for paquet in ("tkinterdnd2", "pypdfium2", "pypdfium2_raw", "pypdf"):
         if importlib.util.find_spec(paquet):
             cmd += ["--collect-all", paquet]
+    cmd.append("--noupx")                           # la compression UPX déclenche beaucoup de faux positifs
     if windows:
-        cmd += ["--icon", str(ICI / "modulo.ico")]
+        cmd += ["--icon", str(ICI / "modulo.ico"),
+                "--version-file", str(fichier_version(os.environ.get("MODULO_VERSION", "1.0.0")))]
     if mac:
         from PIL import Image
         icns = ICI / "build" / "modulo.icns"
@@ -78,7 +104,7 @@ def main():
 
     dist = ICI / "dist"
     if windows:
-        for f in ("LISEZMOI.txt", "LICENCES.txt"):
+        for f in ("LISEZMOI.txt", "LICENCES.txt", "LICENCE_FR.txt"):
             if (ICI / f).exists():
                 shutil.copyfile(ICI / f, dist / NOM / f)
         archive = shutil.make_archive(str(dist / f"{NOM}-Windows"), "zip", dist, NOM)
