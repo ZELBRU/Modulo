@@ -1,0 +1,28 @@
+# Construction de Modulo pour Mac (Apple Silicon) sur Codemagic.
+# Lancer : Codemagic > l'application Modulo > « Start new build » > workflow « modulo-mac ».
+workflows:
+  modulo-mac:
+    name: Modulo Mac
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    scripts:
+      - name: Python avec Tk
+        script: |
+          brew install python@3.12 python-tk@3.12
+          "$(brew --prefix)/bin/python3.12" -m venv "$HOME/venv"
+          "$HOME/venv/bin/python" -c "import tkinter; print('Tk', tkinter.TkVersion)"
+      - name: Dépendances
+        script: |
+          "$HOME/venv/bin/pip" install -r requirements.txt
+      - name: ffmpeg (embarqué dans l'application)
+        script: |
+          mkdir -p bin
+          curl -L "https://ffmpeg.martin-riedl.de/redirect/latest/macos/arm64/release/ffmpeg.zip" -o ff.zip
+          unzip -o ff.zip -d bin
+          chmod +x bin/ffmpeg
+          bin/ffmpeg -version | head -1
+      - name: Construire Modulo
+        script: |
+          "$HOME/venv/bin/python" construire.py
+    artifacts:
+      - dist/Modulo-Mac.dmg
