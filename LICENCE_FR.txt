@@ -6,10 +6,8 @@ Modulo, vous acceptez ces conditions. Si vous ne les acceptez pas, n'installez p
 
 1. ÉDITEUR
    Le logiciel Modulo (le « Logiciel ») est édité par :
-   [À COMPLÉTER : nom ou raison sociale de l'éditeur]
+   ZELBRU
    [À COMPLÉTER : adresse postale, et pour une entreprise : forme juridique et numéro SIREN/SIRET]
-   Contact : [À COMPLÉTER : adresse e-mail de contact]
-   Responsable de la publication : [À COMPLÉTER : nom du responsable]
 
 2. OBJET
    Modulo est un logiciel de bureau qui permet de compresser des photos, des vidéos, des PDF et des fichiers
@@ -38,10 +36,9 @@ Modulo, vous acceptez ces conditions. Si vous ne les acceptez pas, n'installez p
    Le Logiciel ne collecte, ne transmet et ne partage aucune donnée personnelle. Il ne se connecte pas à
    Internet pour fonctionner et n'envoie aucun fichier à l'éditeur ni à un tiers. Seule une préférence
    d'affichage (thème Néon ou Clair) est enregistrée sur votre ordinateur, dans votre dossier utilisateur.
-   L'éditeur n'est donc destinataire d'aucune donnée vous concernant. Conformément au règlement (UE)
-   2016/679 et à la loi « Informatique et Libertés », vous disposez néanmoins des droits d'accès, de
-   rectification et d'effacement pour toute donnée qui viendrait à être traitée : contactez l'éditeur à
-   l'adresse indiquée à l'article 1.
+   L'éditeur n'est donc destinataire d'aucune donnée vous concernant. Aucune donnée n'étant traitée, les droits
+   d'accès, de rectification et d'effacement prévus par le règlement (UE) 2016/679 et la loi
+   « Informatique et Libertés » n'ont pas d'objet à l'égard du Logiciel.
 
 7. GARANTIES ET RESPONSABILITÉ
    Le Logiciel est fourni « en l'état », sans garantie d'aucune sorte quant à son aptitude à un usage

@@ -47,7 +47,7 @@ def fichier_version(version):
   ffi=FixedFileInfo(filevers={n}, prodvers={n}, mask=0x3f, flags=0x0, OS=0x40004, fileType=0x1, subtype=0x0, date=(0, 0)),
   kids=[
     StringFileInfo([StringTable('040C04B0', [
-      StringStruct('CompanyName', 'Modulo'),
+      StringStruct('CompanyName', 'ZELBRU'),
       StringStruct('FileDescription', 'Modulo - compression et conversion de fichiers, 100 % local'),
       StringStruct('FileVersion', '{version}'),
       StringStruct('InternalName', 'Modulo'),
