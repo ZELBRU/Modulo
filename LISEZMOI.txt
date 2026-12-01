@@ -1,0 +1,81 @@
+THÈME : Modulo existe en Néon (sombre, par défaut) et en Clair. Le bouton « Thème » de l'accueil bascule
+de l'un à l'autre À CHAUD, sans redémarrer : l'interface est reconstruite et votre travail en cours
+(fichiers ajoutés, réglages, étape) est conservé. Le choix est mémorisé dans theme.txt (supprimez-le pour revenir au Néon).
+La police Segoe UI Variable est utilisée si Windows l'a, sinon Segoe UI. Gardez theme.py, rendu.py (rendu net, anti-crénelé) et vues.py avec les autres fichiers.
+
+MODULO : l'application commune (lancez modulo.pyw)
+- Double-cliquez sur modulo.pyw : une seule fenêtre. L'accueil propose le Compresseur et le Convertisseur
+  (touches 1 et 2). En haut de chaque outil, un sélecteur (Accueil / Compresseur / Convertisseur) permet de
+  passer de l'un à l'autre sans ouvrir de nouvelle fenêtre ; chaque outil retrouve son travail en cours.
+  Ctrl+M ramène à l'accueil. Le changement d'outil est refusé pendant une compression ou une conversion.
+- Gardez tous les fichiers ensemble dans le même dossier. app.pyw et convertisseur.pyw restent lançables seuls.
+- Raccourci : clic droit sur modulo.pyw > Envoyer vers > Bureau ; icône : modulo.ico.
+
+COMPRESSEUR LOCAL (Windows)
+===========================
+
+Ce que fait l'appli
+- Compresse photos (JPG, PNG, WebP), vidéos (MP4, MOV, MKV...), PDF et audio (WAV, FLAC, M4A...).
+- Tout se passe sur votre ordinateur. Aucun appel réseau : vous pouvez vérifier les fichiers,
+  il n'y a aucun envoi vers Internet.
+- Le fichier d'origine n'est jamais modifié. La copie s'appelle "nom_compresse.ext".
+- Les photos perdent leurs métadonnées (GPS, appareil, date) à la compression.
+
+Installation (une seule fois)
+1. Python 3 : téléchargez-le sur https://www.python.org/downloads/ et cochez
+   "Add python.exe to PATH" pendant l'installation. Tkinter est inclus.
+2. Installez les dépendances dans une fenêtre de commande (cmd) :
+       pip install pillow pypdf
+3. ffmpeg (vidéo et audio) : dans cmd,
+       winget install Gyan.FFmpeg
+   Puis redémarrez la fenêtre de commande pour que le chemin soit pris en compte.
+4. Ghostscript (PDF, optionnel mais recommandé pour les meilleurs résultats) :
+       winget install ArtifexSoftware.GhostScript
+   Sans Ghostscript, l'appli réencode quand même les images du PDF avec pypdf.
+
+Utilisation
+- Double-cliquez sur app.pyw. Aucune fenêtre noire ne s'affiche.
+- Vous pouvez aussi glisser un fichier directement dans la zone (voir option ci-dessous).
+- Choisissez le niveau : Léger (qualité proche de l'original), Équilibré, Fort (plus petit).
+- Cliquez sur "Choisir un fichier…", le résultat apparaît à côté de l'original.
+
+Limites
+- Glisser-déposer : disponible seulement si vous installez l'option tkinterdnd2 :
+      pip install tkinterdnd2
+  Sans cette option, cliquez simplement dans la zone pour choisir un fichier.
+- Un fichier déjà très compressé (par exemple une vidéo minuscule) peut ne pas gagner de place.
+
+Aperçus (photos et PDF)
+- Le bouton « Liste / Aperçus » (en haut à droite de chaque étape) bascule entre la liste et des cartes avec miniature.
+- Les aperçus de photos fonctionnent directement (Pillow).
+- Pour les aperçus de PDF, il faut Ghostscript (déjà recommandé plus haut) ou, en option,
+  PyMuPDF :  pip install pymupdf
+  Sans eux, un PDF composé de pages scannées s'affiche quand même ; les autres PDF montrent une pastille « PDF ».
+- Étape 3 : pour un PDF regroupé, « Voir le PDF final » ouvre une visionneuse page par page (flèches ← →).
+
+Ouvrir un PDF dans le navigateur
+- Étape 1 : bouton « ↗ Ouvrir » sur chaque PDF (liste) ou ↗ sur la carte (aperçus).
+- Étape 2 : ↗ sur la carte, ou bouton « Ouvrir le PDF ↗ » pour les PDF sélectionnés.
+- Le fichier est lu localement par votre navigateur (adresse file://), rien n'est envoyé.
+
+CONVERTISSEUR (convertisseur.pyw)
+- Double-cliquez sur convertisseur.pyw (gardez-le dans le même dossier que app.pyw, moteur.py et conversion.py).
+- Raccourci : clic droit sur convertisseur.pyw > Envoyer vers > Bureau ; l'icône est convertisseur.ico.
+- 1) déposez un ou plusieurs fichiers, 2) choisissez le nouveau format (par fichier, ou « Tous les fichiers … en »),
+  3) choisissez la destination, puis « Convertir ». Rien n'est jamais remplacé (« nom (2).ext » si besoin).
+- Formats : Image -> PNG JPG WEBP BMP GIF TIFF ICO PDF ; PDF -> PNG JPG TXT ;
+  Vidéo -> MP4 MKV WEBM AVI MOV GIF MP3 WAV ; Audio -> MP3 WAV FLAC OGG OPUS M4A AAC.
+- PDF -> images demande PyMuPDF (pip install pymupdf) ou Ghostscript ; l'application propose de l'installer.
+- Non pris en charge hors ligne : Word/Excel/PowerPoint (il faudrait LibreOffice) et PDF scanné -> texte (OCR).
+
+LOGO : le logo officiel (logo.png, modulo.ico) est l'icône de la fenêtre Modulo, et apparaît dans l'accueil et dans la barre
+des outils (cliquez dessus pour revenir à l'accueil). Gardez-les avec les autres fichiers.
+
+FLUIDITÉ : changer d'outil ou de thème construit la nouvelle page cachée, puis l'affiche d'un coup. Au redimensionnement
+(plein écran / fenêtre), un dessin léger suit la fenêtre sans décalage, puis la version nette arrive une fois la taille stable.
+BARRE DE TITRE : sous Windows 11 elle prend les couleurs du thème (fond, titre, bordure) ; sous Windows 10 récent, le mode
+sombre/clair. Elle reste la barre native (aimantation, Win+flèches, réduire/fermer).
+
+VERSION AUTONOME (rien à installer pour l'utilisateur) : voir PUBLIER.txt. En résumé, on pousse ce dossier sur GitHub ;
+l'onglet Actions construit Modulo-Windows.zip et Modulo-Mac.dmg avec Python et ffmpeg embarqués ; la page Releases les met en
+téléchargement. Les aperçus de PDF utilisent pypdfium2 (embarqué) ; PyMuPDF n'est plus nécessaire.

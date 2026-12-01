@@ -1,0 +1,27 @@
+PUBLIER MODULO (Windows et Mac) — pas à pas
+============================================
+
+1) Créez un compte sur https://github.com puis un dépôt (bouton « New repository »). Choisissez « Public » pour que
+   tout le monde puisse télécharger.
+2) Envoyez-y tout le contenu de ce dossier, y compris le dossier caché .github (glisser-déposer sur la page du dépôt
+   fonctionne, ou « git push »).
+3) Onglet « Actions » > « Construire Modulo » > « Run workflow » : au bout de quelques minutes, les fichiers
+   Modulo-Windows.zip et Modulo-Mac.dmg apparaissent en bas de l'exécution.
+4) Pour les publier : créez une étiquette de version (ex. v1.0) : sur GitHub, « Releases » > « Draft a new release »
+   > tapez v1.0 en « tag » > Publish. Les deux fichiers sont ajoutés automatiquement à la page, avec un lien à partager.
+
+Ce que verra l'utilisateur
+- Windows : télécharge le zip, l'extrait, double-clique Modulo.exe. Windows SmartScreen peut afficher « Windows a protégé
+  votre ordinateur » : « Informations complémentaires » puis « Exécuter quand même » (le programme n'est pas signé).
+- Mac : ouvre le .dmg, glisse Modulo dans Applications. Au premier lancement, macOS peut refuser : clic droit sur
+  l'app > Ouvrir > Ouvrir (programme non signé par Apple). Version Apple Silicon (M1 et plus récents).
+- Rien d'autre à installer : Python, les bibliothèques et ffmpeg sont dans l'application.
+
+Signer pour supprimer ces avertissements : compte Apple Developer (99 $/an) pour le Mac ; certificat de signature de code
+pour Windows. Facultatif.
+
+Limites connues
+- Je n'ai pas pu tester la construction ni l'application empaquetée (pas de Windows/Mac ici) : le premier lancement sur
+  GitHub Actions peut demander un ou deux ajustements.
+- Les liens de téléchargement de ffmpeg dans .github/workflows/build.yml dépendent de sites tiers.
+- Sans Ghostscript, la compression des PDF « texte » seuls est modeste (les PDF contenant des images sont bien réduits).

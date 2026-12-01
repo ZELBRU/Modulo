@@ -1,0 +1,9 @@
+Modulo embarque des composants libres. Rien n'est envoyé sur Internet : tout fonctionne en local.
+
+- ffmpeg (https://ffmpeg.org) : compression et conversion audio/vidéo. La version fournie est une
+  compilation « GPL » (avec x264 pour le H.264). ffmpeg est lancé comme un programme séparé ; son code
+  source et sa licence sont disponibles sur https://ffmpeg.org/download.html (licence GNU GPL v2+).
+- Pillow (licence HPND), pypdf (BSD-3), pypdfium2 / PDFium (Apache-2.0 / BSD-3), tkinterdnd2 (MIT),
+  Python et Tcl/Tk (licences permissives PSF / Tcl).
+- Modulo n'inclut ni PyMuPDF ni Ghostscript (licence AGPL). Si Ghostscript est installé sur
+  l'ordinateur, Modulo peut l'utiliser pour compresser plus fortement les PDF « texte ».
