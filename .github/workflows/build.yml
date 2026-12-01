@@ -53,16 +53,12 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Modulo-Windows
-          path: |
-            dist/Modulo-Setup.exe
-            dist/Modulo-Windows.zip
+          path: dist/Modulo-Setup.exe
       - name: Publier dans Releases
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: |
-            dist/Modulo-Setup.exe
-            dist/Modulo-Windows.zip
+          files: dist/Modulo-Setup.exe
 
   mac:
     if: ${{ github.event.inputs.cible != 'windows' }}
