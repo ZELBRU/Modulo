@@ -44,3 +44,7 @@ workflows:
       - deploy-to-bitrise-io@2:
           inputs:
             - deploy_path: dist/Modulo-Mac.dmg
+
+meta:
+  bitrise.io:
+    stack: osx-xcode-latest-stable
