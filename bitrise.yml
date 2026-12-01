@@ -1,0 +1,46 @@
+# Construction de Modulo pour Mac (Apple Silicon) sur Bitrise.
+# Lancer : Bitrise > le projet Modulo > « Start/Schedule a Build » > workflow « modulo-mac ».
+format_version: "13"
+default_step_lib_source: https://github.com/bitrise-io/bitrise-steplib.git
+
+workflows:
+  modulo-mac:
+    steps:
+      - git-clone@8: {}
+      - script@1:
+          title: Python avec Tk
+          inputs:
+            - content: |
+                #!/usr/bin/env bash
+                set -ex
+                brew install python@3.12 python-tk@3.12
+                "$(brew --prefix)/bin/python3.12" -m venv "$HOME/venv"
+                "$HOME/venv/bin/python" -c "import tkinter; print('Tk', tkinter.TkVersion)"
+      - script@1:
+          title: Dépendances
+          inputs:
+            - content: |
+                #!/usr/bin/env bash
+                set -ex
+                "$HOME/venv/bin/pip" install -r requirements.txt
+      - script@1:
+          title: ffmpeg (embarqué dans l'application)
+          inputs:
+            - content: |
+                #!/usr/bin/env bash
+                set -ex
+                mkdir -p bin
+                curl -L "https://ffmpeg.martin-riedl.de/redirect/latest/macos/arm64/release/ffmpeg.zip" -o ff.zip
+                unzip -o ff.zip -d bin
+                chmod +x bin/ffmpeg
+                bin/ffmpeg -version | head -1
+      - script@1:
+          title: Construire Modulo
+          inputs:
+            - content: |
+                #!/usr/bin/env bash
+                set -ex
+                "$HOME/venv/bin/python" construire.py
+      - deploy-to-bitrise-io@2:
+          inputs:
+            - deploy_path: dist/Modulo-Mac.dmg
